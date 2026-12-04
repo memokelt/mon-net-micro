@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ACRE 2026 micro-entrepreneur : qui y a droit et date limite – Mon Net Micro</title>
+<meta name="description" content="ACRE 2026 : nouvelles conditions, profils éligibles (dont les 18-25 ans), réduction de 25 %, demande obligatoire sous 60 jours. Calcule ta date limite.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<style>
+.q{display:flex;flex-direction:column;gap:8px}
+.q .seg{width:max-content;max-width:100%}
+.verdict{font-size:clamp(26px,3.4vw,36px);font-weight:800;line-height:1.1;margin:6px 0 8px}
+</style>
+</head>
+<body>
+<header class="nav"><div class="wrap">
+  <a class="logo" href="index.html"><b>€</b>Mon Net Micro</a>
+  <nav aria-label="Principale">
+    <a href="simulateur-cotisations.html">Cotisations</a>
+    <a href="combien-facturer.html">Combien facturer</a>
+    <a href="acre.html" aria-current="page">ACRE 2026</a>
+    <a href="outils.html">Banque et compta</a>
+  </nav>
+</div></header>
+
+<main>
+<section class="band" style="padding-bottom:12px"><div class="wrap">
+  <h1>ACRE 2026 : as-tu droit à la réduction, et jusqu'à quand demander ?</h1>
+  <p class="lead">Depuis 2026, l'ACRE n'est plus automatique, elle est réservée à certains profils et il faut la demander dans les 60 jours. Trois questions pour savoir où tu en es.</p>
+</div></section>
+
+<section class="band" style="padding-top:12px"><div class="wrap grid">
+<form class="panel" id="form" autocomplete="off">
+  <div class="f">
+    <label for="debut">Date de début d'activité</label>
+    <input id="debut" type="date">
+    <div class="hint">Celle déclarée à la création (sur ton avis de situation ou ton espace Urssaf).</div>
+  </div>
+  <div class="f q">
+    <span class="lab" style="font-weight:700" id="q1">As-tu entre 18 et 25 ans révolus (moins de 26 ans) ?</span>
+    <div class="seg" role="group" aria-labelledby="q1"><button type="button" data-q="jeune" data-v="1" aria-pressed="false">Oui</button><button type="button" data-q="jeune" data-v="0" aria-pressed="false">Non</button></div>
+  </div>
+  <div class="f q">
+    <span class="lab" style="font-weight:700" id="q2">Es-tu dans une autre situation de la liste ci-dessous ?</span>
+    <div class="seg" role="group" aria-labelledby="q2"><button type="button" data-q="autre" data-v="1" aria-pressed="false">Oui</button><button type="button" data-q="autre" data-v="0" aria-pressed="false">Non</button></div>
+    <div class="hint">Demandeur d'emploi, RSA ou ASS, quartier prioritaire (QPV), zone rurale (ZFRR), CAPE, PreParE, reprise d'une entreprise en difficulté…</div>
+  </div>
+  <div class="f q" style="margin:0">
+    <span class="lab" style="font-weight:700" id="q3">As-tu déjà eu l'ACRE ces 3 dernières années ?</span>
+    <div class="seg" role="group" aria-labelledby="q3"><button type="button" data-q="deja" data-v="1" aria-pressed="false">Oui</button><button type="button" data-q="deja" data-v="0" aria-pressed="false">Non</button></div>
+  </div>
+</form>
+
+<div class="res" aria-live="polite">
+  <div class="hero">
+    <div class="k">Ta situation</div>
+    <div class="verdict" id="verdict">Réponds aux questions</div>
+    <div id="vsub">Le résultat s'affiche au fur et à mesure.</div>
+  </div>
+  <div class="panel" id="dl" hidden>
+    <h2 style="margin-bottom:10px">Ta date limite de demande</h2>
+    <div class="big num" style="font-size:clamp(32px,5vw,48px)" id="dlDate"></div>
+    <p id="dlSub" style="margin:8px 0 0;font-weight:600"></p>
+  </div>
+  <div class="panel">
+    <h2 style="margin-bottom:10px">Faire la demande</h2>
+    <p>Pour un micro-entrepreneur, la demande se fait sur <b>autoentrepreneur.urssaf.fr</b>. Prévois ton numéro SIRET et un justificatif de ta situation (une pièce d'identité suffit pour l'âge).</p>
+    <a class="btn" href="https://www.autoentrepreneur.urssaf.fr" rel="noopener">Aller sur le site de l'Urssaf</a>
+  </div>
+</div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap prose">
+  <h2>Ce qui a changé en 2026</h2>
+  <ul>
+    <li><b>Plus d'attribution automatique :</b> il faut en faire la demande auprès de l'Urssaf.</li>
+    <li><b>Un délai strict :</b> 60 jours après la date de début d'activité. Passé ce délai, l'aide est perdue.</li>
+    <li><b>Moins de profils concernés :</b> l'ACRE est recentrée sur certaines situations, dont les jeunes de 18 à 25 ans.</li>
+    <li><b>Une réduction plus faible :</b> pour une micro créée depuis le 1er juillet 2026, tes cotisations baissent de 25 % (contre 50 % avant).</li>
+  </ul>
+  <h2>Ce que ça change pour toi</h2>
+  <div class="scroll"><table class="cmp stack">
+    <thead><tr><th>Activité</th><th>Taux normal 2026</th><th>Avec l'ACRE</th></tr></thead>
+    <tbody>
+      <tr><td>Vente de marchandises (BIC)</td><td class="num">12,3 %</td><td class="num">9,3 %</td></tr>
+      <tr><td>Services commerciaux (BIC)</td><td class="num">21,2 %</td><td class="num">15,9 %</td></tr>
+      <tr><td>Prestations libérales (BNC)</td><td class="num">25,6 %</td><td class="num">19,2 %</td></tr>
+    </tbody>
+  </table></div>
+  <p style="margin-top:14px">Exemple : 1 000 € encaissés en services BIC, c'est 212 € de cotisations sans ACRE et 159 € avec, soit 53 € de gagnés chaque mois.</p>
+  <h2>Les autres conditions</h2>
+  <ul>
+    <li>Ne pas en avoir déjà bénéficié dans les 3 dernières années.</li>
+    <li>Ne pas dépasser un certain niveau de revenus d'activité (le plafond de la Sécurité sociale, 48 060 € en 2026).</li>
+    <li>La réduction dure environ un an, jusqu'à la fin du troisième trimestre civil qui suit ton début d'activité.</li>
+  </ul>
+  <p class="small mute">Informations à jour en décembre 2026. Seule l'Urssaf peut confirmer ton droit à l'ACRE.</p>
+</div></section>
+</main>
+
+<footer class="band foot"><div class="wrap">
+  <span>Mon Net Micro · simulations indicatives, taux 2026</span>
+  <nav aria-label="Légal"><a href="transparence.html">Transparence et liens partenaires</a><a href="mentions-legales.html">Mentions légales</a></nav>
+</div></footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const st={jeune:null,autre:null,deja:null};
+const fmt=d=>d.toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric'});
+const today=()=>{const n=new Date();return new Date(n.getFullYear(),n.getMonth(),n.getDate())};
+function render(){
+  for(const b of document.querySelectorAll('[data-q]'))b.setAttribute('aria-pressed',String(st[b.dataset.q]===b.dataset.v));
+  let v='Réponds aux questions',s='Le résultat s’affiche au fur et à mesure.';
+  const eligible=st.jeune==='1'||st.autre==='1';
+  if(st.deja==='1'){v='Pas cette fois';s='Il faut attendre 3 ans après la fin de ta précédente ACRE.'}
+  else if(eligible&&st.deja==='0'){v='Tu sembles y avoir droit';s='Vérifie la date limite ci-dessous et fais la demande sans attendre.'}
+  else if(eligible){v='Probablement oui';s='Reste à vérifier que tu ne l’as pas déjà eue ces 3 dernières années.'}
+  else if(st.jeune==='0'&&st.autre==='0'){v='A priori non';s='Ta situation ne fait pas partie des profils concernés en 2026.'}
+  $('verdict').textContent=v;$('vsub').textContent=s;
+  const val=$('debut').value;
+  if(!val){$('dl').hidden=true;return}
+  const [y,m,d]=val.split('-').map(Number);
+  const lim=new Date(y,m-1,d+60),left=Math.round((lim-today())/864e5);
+  $('dl').hidden=false;$('dlDate').textContent=fmt(lim);
+  const sub=$('dlSub');
+  sub.style.color=left<0?'var(--warn)':left<=10?'var(--warn)':'var(--ok)';
+  sub.textContent=left<0?'Le délai est dépassé depuis '+(-left)+' jour'+(left<-1?'s':'')+'.':left===0?'C’est aujourd’hui, dernier jour.':'Il te reste '+left+' jour'+(left>1?'s':'')+' pour faire la demande.';
+  try{localStorage.setItem('mnm-acre',JSON.stringify({debut:val,...st}))}catch(e){}
+}
+document.querySelectorAll('[data-q]').forEach(b=>b.addEventListener('click',()=>{st[b.dataset.q]=b.dataset.v;render()}));
+$('debut').addEventListener('input',render);
+$('form').addEventListener('submit',e=>e.preventDefault());
+try{const o=JSON.parse(localStorage.getItem('mnm-acre')||'null');if(o){$('debut').value=o.debut||'';for(const k in st)if(o[k]==='0'||o[k]==='1')st[k]=o[k]}}catch(e){}
+render();
+}
+</script>
+<script>for(const t of document.querySelectorAll("table.stack")){const h=[...t.tHead.rows[0].cells].map(c=>c.textContent);for(const r of t.tBodies[0].rows)[...r.cells].forEach((c,i)=>c.dataset.l=h[i]||"")}</script>
+</body>
+</html>

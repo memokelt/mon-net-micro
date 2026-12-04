@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mon Net Micro – simulateurs pour micro-entrepreneurs</title>
+<meta name="description" content="Simulateurs gratuits pour micro-entrepreneurs : cotisations Urssaf 2026, combien facturer, ACRE. Calcule ce qu'il te reste vraiment.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<style>
+.home{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(24px,4vw,56px);align-items:center}
+@media(max-width:760px){.home{grid-template-columns:minmax(0,1fr)}}
+.home h1{font-size:clamp(36px,5.2vw,56px)}
+.ticket{background:var(--card);border-radius:14px;padding:24px;font-size:15px}
+.ticket .row{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px dashed var(--line)}
+.ticket .row b{font-variant-numeric:tabular-nums;white-space:nowrap}
+.ticket .net{background:var(--y);color:var(--yink);border-radius:10px;margin-top:14px;padding:14px 16px;display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.ticket .net b{font-size:clamp(30px,4vw,40px);font-weight:800;line-height:1}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.cta .ghost{background:transparent;color:var(--ink);border:2px solid var(--line)}
+</style>
+</head>
+<body>
+<header class="nav"><div class="wrap">
+  <a class="logo" href="index.html"><b>€</b>Mon Net Micro</a>
+  <nav aria-label="Principale">
+    <a href="simulateur-cotisations.html">Cotisations</a>
+    <a href="combien-facturer.html">Combien facturer</a>
+    <a href="acre.html">ACRE 2026</a>
+    <a href="outils.html">Banque et compta</a>
+  </nav>
+</div></header>
+
+<main>
+<section class="band"><div class="wrap home">
+  <div>
+    <h1>Sache ce qu'il te reste vraiment, avant de facturer.</h1>
+    <p class="lead">Des simulateurs simples pour micro-entrepreneurs, à jour des taux Urssaf 2026. Pas d'inscription, pas de jargon : tu tapes un montant, tu vois le résultat.</p>
+    <div class="cta">
+      <a class="btn" href="simulateur-cotisations.html">Calculer mes cotisations</a>
+      <a class="btn ghost" href="combien-facturer.html">Combien je dois facturer ?</a>
+    </div>
+  </div>
+  <div class="ticket" aria-label="Exemple de calcul">
+    <div class="small mute" style="margin-bottom:6px">Exemple : 1 000 € encaissés en services (BIC), sans ACRE</div>
+    <div class="row"><span>Encaissé</span><b>1 000 €</b></div>
+    <div class="row"><span>Cotisations sociales (21,2 %)</span><b>− 212 €</b></div>
+    <div class="row"><span>Formation pro (0,1 %)</span><b>− 1 €</b></div>
+    <div class="row"><span>Impôt, versement libératoire (1,7 %)</span><b>− 17 €</b></div>
+    <div class="net"><span>Il te reste</span><b>770 €</b></div>
+  </div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <h2 style="margin-bottom:18px">Les outils</h2>
+  <div class="cards">
+    <a class="card" href="simulateur-cotisations.html"><h3>Simulateur de cotisations</h3><p>Ce que tu encaisses, moins les cotisations, la formation pro et l'impôt. Avec les seuils TVA et micro.</p><span class="go">Ouvrir →</span></a>
+    <a class="card" href="combien-facturer.html"><h3>Combien facturer</h3><p>Tu sais combien tu veux gagner ? Le calcul inverse te donne le chiffre d'affaires et le tarif à viser.</p><span class="go">Ouvrir →</span></a>
+    <a class="card" href="acre.html"><h3>ACRE 2026 : y ai-je droit ?</h3><p>Les nouvelles règles, qui est concerné, et la date limite exacte pour faire ta demande.</p><span class="go">Vérifier →</span></a>
+    <a class="card" href="outils.html"><h3>Banque pro et compta</h3><p>Ce dont tu as vraiment besoin au début, et les offres gratuites qui suffisent.</p><span class="go">Comparer →</span></a>
+  </div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap prose">
+  <h2 style="margin-top:0">Pourquoi ce site</h2>
+  <p>En micro-entreprise, les cotisations se calculent sur ce que tu encaisses, pas sur ton bénéfice. Beaucoup de gens qui se lancent l'apprennent au premier prélèvement Urssaf. Ces outils servent à le savoir avant.</p>
+  <p class="small mute">Les calculs sont indicatifs et basés sur les taux publiés pour 2026. Pour ta situation exacte, l'Urssaf fait foi.</p>
+</div></section>
+</main>
+
+<footer class="band foot"><div class="wrap">
+  <span>Mon Net Micro · simulations indicatives, taux 2026</span>
+  <nav aria-label="Légal"><a href="transparence.html">Transparence et liens partenaires</a><a href="mentions-legales.html">Mentions légales</a></nav>
+</div></footer>
+</body>
+</html>

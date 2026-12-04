@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://memokelt.github.io/mon-net-micro/sitemap.xml

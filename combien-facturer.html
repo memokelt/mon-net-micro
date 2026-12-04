@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Combien facturer en micro-entreprise ? Calcul inverse 2026 – Mon Net Micro</title>
+<meta name="description" content="Tu sais combien tu veux gagner net ? Calcule le chiffre d'affaires, le tarif journalier et le tarif horaire à viser en micro-entreprise, taux Urssaf 2026.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<style>
+.rates{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.rate{background:var(--card);border-radius:12px;padding:16px}
+.rate .v{font-size:clamp(24px,3vw,32px);font-weight:800;line-height:1.1;font-variant-numeric:tabular-nums;white-space:nowrap}
+.rate .t{font-size:14px;color:var(--mute)}
+</style>
+</head>
+<body>
+<header class="nav"><div class="wrap">
+  <a class="logo" href="index.html"><b>€</b>Mon Net Micro</a>
+  <nav aria-label="Principale">
+    <a href="simulateur-cotisations.html">Cotisations</a>
+    <a href="combien-facturer.html" aria-current="page">Combien facturer</a>
+    <a href="acre.html">ACRE 2026</a>
+    <a href="outils.html">Banque et compta</a>
+  </nav>
+</div></header>
+
+<main>
+<section class="band" style="padding-bottom:12px"><div class="wrap">
+  <h1>Combien dois-tu facturer pour gagner ce que tu veux ?</h1>
+  <p class="lead">Le calcul à l'envers : tu donnes ton objectif net par mois, on te dit combien encaisser et quel tarif demander.</p>
+</div></section>
+
+<section class="band" style="padding-top:12px"><div class="wrap grid">
+<form class="panel" id="form" autocomplete="off">
+  <div class="f">
+    <label for="net">Ce que tu veux garder par mois</label>
+    <input id="net" type="number" inputmode="decimal" min="0" step="50" value="1000">
+    <div class="hint">Après cotisations, impôt (si versement libératoire) et dépenses.</div>
+  </div>
+  <div class="f">
+    <label for="act">Ton activité</label>
+    <select id="act">
+      <option value="bic">Prestations de services commerciales (BIC)</option>
+      <option value="bnc">Prestations libérales (BNC)</option>
+      <option value="vente">Vente de marchandises (BIC)</option>
+    </select>
+  </div>
+  <div class="f">
+    <label for="acre">ACRE</label>
+    <select id="acre">
+      <option value="0">Sans ACRE</option>
+      <option value="25">Avec ACRE (réduction de 25 %)</option>
+    </select>
+  </div>
+  <div class="f"><label class="chk"><input type="checkbox" id="vl" checked> Versement libératoire de l'impôt</label></div>
+  <div class="f">
+    <label for="dep">Tes dépenses pro par mois</label>
+    <input id="dep" type="number" inputmode="decimal" min="0" step="10" value="50">
+  </div>
+  <div class="f" style="margin:0">
+    <label for="jours">Jours facturés par mois</label>
+    <input id="jours" type="number" inputmode="numeric" min="1" max="31" step="1" value="10">
+    <div class="hint">Les jours où un client te paie vraiment. Pense aux jours sans client, à la prospection, aux vacances.</div>
+  </div>
+</form>
+
+<div class="res" aria-live="polite">
+  <div class="hero">
+    <div class="k">Tu dois encaisser chaque mois</div>
+    <div class="big num" id="ca">–</div>
+    <div id="sub"></div>
+  </div>
+  <div class="rates" id="rates">
+    <div class="rate"><div class="t">Tarif par jour facturé</div><div class="v" id="tj">–</div></div>
+    <div class="rate"><div class="t">Tarif par heure (7 h par jour)</div><div class="v" id="th">–</div></div>
+  </div>
+  <div class="panel">
+    <h2 style="margin-bottom:6px">D'où vient ce chiffre</h2>
+    <table class="lines"><tbody id="lines"></tbody></table>
+  </div>
+  <div class="panel" id="alertBox" hidden><div class="alert" id="alertTxt" style="margin:0"></div></div>
+</div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap prose">
+  <h2>La formule</h2>
+  <p>En micro, tout ce qui part (cotisations, formation pro, versement libératoire) est un pourcentage de ce que tu encaisses. Donc :</p>
+  <p class="note"><b>CA à encaisser = (net voulu + dépenses) ÷ (1 − taux total)</b></p>
+  <p>Exemple en services BIC avec versement libératoire : le taux total est 21,2 + 0,1 + 1,7 = 23 %. Pour garder 1 000 € avec 50 € de dépenses, il faut encaisser 1 050 ÷ 0,77, soit environ 1 364 €.</p>
+  <p>L'erreur classique est de calculer « net voulu + 23 % ». Ça donne 1 292 €, et il te manque environ 55 € à la fin du mois, parce que les cotisations se prennent aussi sur la part que tu ajoutes.</p>
+  <p class="small mute">Simulation indicative, taux Urssaf 2026.</p>
+</div></section>
+</main>
+
+<footer class="band foot"><div class="wrap">
+  <span>Mon Net Micro · simulations indicatives, taux 2026</span>
+  <nav aria-label="Légal"><a href="transparence.html">Transparence et liens partenaires</a><a href="mentions-legales.html">Mentions légales</a></nav>
+</div></footer>
+
+<script>
+{
+const R={
+  vente:{cot:12.3,a25:9.3,cfp:.1,vl:1,plaf:203100,tva:85000},
+  bic:{cot:21.2,a25:15.9,cfp:.1,vl:1.7,plaf:83600,tva:37500},
+  bnc:{cot:25.6,a25:19.2,cfp:.2,vl:2.2,plaf:83600,tva:37500}
+};
+const $=id=>document.getElementById(id);
+const eur=v=>new Intl.NumberFormat('fr-FR',{style:'currency',currency:'EUR',maximumFractionDigits:0}).format(Math.round(v));
+const pct=v=>v.toLocaleString('fr-FR',{maximumFractionDigits:1})+' %';
+const ids=['net','act','acre','vl','dep','jours'];
+const save=()=>{try{const o={};for(const i of ids)o[i]=$(i).type==='checkbox'?$(i).checked:$(i).value;localStorage.setItem('mnm-fact',JSON.stringify(o))}catch(e){}};
+const load=()=>{try{const o=JSON.parse(localStorage.getItem('mnm-fact')||'null');if(!o)return;for(const i of ids){if(!(i in o))continue;if($(i).type==='checkbox')$(i).checked=!!o[i];else $(i).value=o[i]}if(!R[$('act').value])$('act').value='bic'}catch(e){}};
+function calc(){
+  const r=R[$('act').value],vl=$('vl').checked;
+  const net=Math.max(0,parseFloat($('net').value)||0),dep=Math.max(0,parseFloat($('dep').value)||0),j=Math.max(1,parseFloat($('jours').value)||1);
+  const tc=$('acre').value==='25'?r.a25:r.cot,tot=tc+r.cfp+(vl?r.vl:0);
+  const ca=(net+dep)/(1-tot/100);
+  $('ca').textContent=eur(ca);
+  $('sub').textContent='soit '+eur(ca*12)+' par an · taux total prélevé : '+pct(tot);
+  const vente=$('act').value==='vente';
+  $('rates').hidden=vente;
+  $('tj').textContent=eur(ca/j);$('th').textContent=eur(ca/j/7);
+  const L=[['Ce que tu veux garder',eur(net)],dep>0?['Tes dépenses pro','+ '+eur(dep)]:null,['Cotisations sociales ('+pct(tc)+')','+ '+eur(ca*tc/100)],['Formation professionnelle ('+pct(r.cfp)+')','+ '+eur(ca*r.cfp/100)],vl?['Versement libératoire ('+pct(r.vl)+')','+ '+eur(ca*r.vl/100)]:null].filter(Boolean);
+  $('lines').innerHTML=L.map(l=>`<tr><td>${l[0]}</td><td class="num">${l[1]}</td></tr>`).join('')+`<tr class="tot"><td>À encaisser</td><td class="num">${eur(ca)}</td></tr>`;
+  const an=ca*12;let msg='';
+  if(an>r.plaf)msg='À ce niveau ('+eur(an)+' par an), tu dépasses le plafond de la micro-entreprise ('+eur(r.plaf)+'). Il faudra envisager un autre statut.';
+  else if(an>r.tva)msg='À ce niveau ('+eur(an)+' par an), tu dépasses le seuil de franchise de TVA ('+eur(r.tva)+'). Tu devras ajouter 20 % de TVA sur tes factures, en plus de ces montants.';
+  $('alertBox').hidden=!msg;$('alertTxt').textContent=msg;
+  save();
+}
+$('form').addEventListener('input',calc);
+$('form').addEventListener('submit',e=>e.preventDefault());
+load();calc();
+}
+</script>
+</body>
+</html>
